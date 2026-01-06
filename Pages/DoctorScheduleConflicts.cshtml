@@ -1,0 +1,40 @@
+﻿@page
+@model EHRWebApp.Pages.DoctorScheduleConflictsModel
+@{
+    ViewData["Title"] = "Doctor Scheduling Conflicts";
+}
+
+<h2>⚠️ Doctor Scheduling Conflicts</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-danger">
+        <tr>
+            <th>Doctor Name</th>
+            <th>Appointment Date</th>
+            <th>Appointment Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Conflicts.Any())
+        {
+            foreach (var item in Model.Conflicts)
+            {
+                <tr>
+                    <td>@item.DoctorName</td>
+                    <td>@item.AppointmentDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@item.AppointmentTime</td>
+                    <td><strong>@item.AvailabilityStatus</strong></td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No scheduling conflicts detected.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

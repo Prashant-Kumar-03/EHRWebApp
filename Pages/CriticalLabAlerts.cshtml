@@ -1,0 +1,33 @@
+﻿@page
+@model EHRWebApp.Pages.CriticalLabAlertsModel
+@{
+    ViewData["Title"] = "Critical Lab Result Monitoring";
+}
+
+<h2>Critical Lab Result Alerts</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-danger">
+        <tr>
+            <th>Priority</th>
+            <th>Patient Name</th>
+            <th>Test Type</th>
+            <th>Result</th>
+            <th>Rule Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Alerts)
+        {
+            <tr class="@(item.Priority == 1 ? "table-danger" :
+                                         item.Priority == 2 ? "table-warning" :
+                                         "table-info")">
+            <td><strong>@item.Priority</strong></td>
+            <td>@item.PatientName</td>
+            <td>@item.TestType</td>
+            <td><strong>@item.ResultValue</strong></td>
+            <td>@item.RuleDescription</td>
+        </tr>
+                }
+    </tbody>
+</table>

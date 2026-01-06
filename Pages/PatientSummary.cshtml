@@ -1,0 +1,32 @@
+﻿@page
+@model EHRWebApp.Pages.PatientSummaryModel
+@{
+    ViewData["Title"] = "Patient Appointment Activity Dashboard";
+}
+<h1>Assignment 1</h1>
+<h2>Patient Appointment Activity Dashboard</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Total Appointments</th>
+            <th>Most Recent Appointment</th>
+            <th>Doctor</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.PatientSummaries)
+        {
+            <tr>
+
+                <td>@item.PatientId</td>
+                <td>@item.PatientFullName</td>
+                <td>@item.TotalAppointments</td>
+                <td>@item.MostRecentAppointmentDate.ToString("dd-MMM-yyyy HH:mm")</td>
+                <td>@item.DoctorName</td>
+            </tr>
+        }
+    </tbody>
+</table>
